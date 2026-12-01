@@ -1,0 +1,11 @@
+[project]
+name = "mix-cyber-lab-backend"
+version = "0.1.0"
+description = "MIX CYBER LAB backend. M1: framework-free domain engines (stdlib only)."
+requires-python = ">=3.10"
+dependencies = []   # M1 engines are stdlib-only by design (see docs/ARCHITECTURE.md, ADR-005)
+
+[project.optional-dependencies]
+# Introduced in M2 (needs network access to install; NOT yet exercised in this repo's evidence):
+api = ["fastapi", "uvicorn[standard]", "pydantic>=2", "sqlalchemy>=2", "alembic", "psycopg[binary]", "redis"]
+dev = ["pytest", "pytest-asyncio", "httpx", "semgrep", "ruff", "mypy"]
